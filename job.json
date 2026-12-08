@@ -1,0 +1,33 @@
+{
+  "name": "Entropy Data asset sync",
+  "git_source": {
+    "git_url": "https://github.com/entropy-data/entropy-data-databricks-asset-sync-notebook",
+    "git_provider": "gitHub",
+    "git_tag": "v0.1.0"
+  },
+  "tasks": [
+    {
+      "task_key": "sync",
+      "notebook_task": {
+        "notebook_path": "entropy_data_asset_sync",
+        "source": "GIT",
+        "base_parameters": {
+          "entropy_data_host": "https://api.entropy-data.com",
+          "secret_scope": "entropy-data",
+          "secret_key": "api-key",
+          "catalogs": "",
+          "owner": "",
+          "dry_run": "false",
+          "delete_missing": "true",
+          "lineage": "false"
+        }
+      }
+    }
+  ],
+  "schedule": {
+    "quartz_cron_expression": "0 0 5 * * ?",
+    "timezone_id": "UTC",
+    "pause_status": "PAUSED"
+  },
+  "max_concurrent_runs": 1
+}
